@@ -1,0 +1,84 @@
+{
+ "mode": "simulated mishearings",
+ "n": 120,
+ "noise_level_1": {
+  "before": 28,
+  "after": 103,
+  "n": 120,
+  "examples": [
+   [
+    "how many orders came from presidente prud ente",
+    "how many orders came from presidente prudente",
+    "presidente prudente"
+   ],
+   [
+    "give me the top products for santana de parnaib",
+    "give me the top products for santana de parnaiba",
+    "santana de parnaiba"
+   ],
+   [
+    "show me the average price in cama mesa banho",
+    "show me the average price in cama mesa banho",
+    "cama mesa banho"
+   ],
+   [
+    "show me the average price in belim",
+    "show me the average price in belem",
+    "belem"
+   ],
+   [
+    "how many orders came from cantagem",
+    "how many orders came from contagem",
+    "contagem"
+   ],
+   [
+    "give me the top products for sao paolo",
+    "give me the top products for sao paulo",
+    "sao paulo"
+   ]
+  ]
+ },
+ "noise_level_2": {
+  "before": 10,
+  "after": 90,
+  "n": 120,
+  "examples": [
+   [
+    "how many orders came from presidente prud ente",
+    "how many orders came from presidente prudente",
+    "presidente prudente"
+   ],
+   [
+    "show me the average price in santana de parnaiba",
+    "show me the average price in santana de parnaiba",
+    "santana de parnaiba"
+   ],
+   [
+    "how many customers are in kama mesa banho",
+    "how many customers are in cama_mesa_banho",
+    "cama mesa banho"
+   ],
+   [
+    "what is the total revenue for beli",
+    "what is the total revenue for beli",
+    "belem"
+   ],
+   [
+    "what is the total revenue for cotage",
+    "what is the total revenue for cotage",
+    "contagem"
+   ],
+   [
+    "what is the average review score for sao paul",
+    "what is the average review score for sao paulo",
+    "sao paulo"
+   ]
+  ]
+ },
+ "bias_effect": "not measured in simulated mode",
+ "false_corrections": {
+  "changed": 0,
+  "total": 68,
+  "items": []
+ }
+}
