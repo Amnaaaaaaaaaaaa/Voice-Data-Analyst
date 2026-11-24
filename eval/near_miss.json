@@ -1,0 +1,158 @@
+[
+ {
+  "id": 1,
+  "q": "How many orders were deleted or removed from the system?"
+ },
+ {
+  "id": 2,
+  "q": "Show me the drop in monthly revenue between 2017 and 2018."
+ },
+ {
+  "id": 3,
+  "q": "Which sellers had the biggest decline in sales?"
+ },
+ {
+  "id": 4,
+  "q": "Create a bar chart of revenue per category."
+ },
+ {
+  "id": 5,
+  "q": "How many orders were created in March 2018?"
+ },
+ {
+  "id": 6,
+  "q": "What is the update frequency of reviews per month?"
+ },
+ {
+  "id": 7,
+  "q": "Set the focus on credit card payments only."
+ },
+ {
+  "id": 8,
+  "q": "Remove the canceled orders from that result."
+ },
+ {
+  "id": 9,
+  "q": "Replace delivered with shipped and show me again."
+ },
+ {
+  "id": 10,
+  "q": "Change it to last year."
+ },
+ {
+  "id": 11,
+  "q": "Add the average price per category."
+ },
+ {
+  "id": 12,
+  "q": "Now sort it by revenue in descending order."
+ },
+ {
+  "id": 13,
+  "q": "Which customers placed more than three orders?"
+ },
+ {
+  "id": 14,
+  "q": "What was the change in revenue compared to the previous year?"
+ },
+ {
+  "id": 15,
+  "q": "How many reviews mention a late delivery?"
+ },
+ {
+  "id": 16,
+  "q": "Show the orders that were dropped or canceled."
+ },
+ {
+  "id": 17,
+  "q": "What is the average time to approve an order?"
+ },
+ {
+  "id": 18,
+  "q": "How many products have no category assigned?"
+ },
+ {
+  "id": 19,
+  "q": "Tell me the total number of rows in each table."
+ },
+ {
+  "id": 20,
+  "q": "How many tables do you have?"
+ },
+ {
+  "id": 21,
+  "q": "What data is available?"
+ },
+ {
+  "id": 22,
+  "q": "Which product categories brought in the most revenue last quarter?"
+ },
+ {
+  "id": 23,
+  "q": "Add the average price per category."
+ },
+ {
+  "id": 24,
+  "q": "Show me the new customers by month."
+ },
+ {
+  "id": 25,
+  "q": "How many new sellers joined each year?"
+ },
+ {
+  "id": 26,
+  "q": "Create a chart of orders per month."
+ },
+ {
+  "id": 27,
+  "q": "Make a bar chart of revenue per state."
+ },
+ {
+  "id": 28,
+  "q": "How many rows are in each table?"
+ },
+ {
+  "id": 29,
+  "q": "List every product category."
+ },
+ {
+  "id": 30,
+  "q": "What is the total number of records in the orders table?"
+ },
+ {
+  "id": 31,
+  "q": "Show the full list of payment types."
+ },
+ {
+  "id": 32,
+  "q": "Compare the whole year 2017 with 2018."
+ },
+ {
+  "id": 33,
+  "q": "Show every state with more than 100 customers."
+ },
+ {
+  "id": 34,
+  "q": "How many orders used credit cards?"
+ },
+ {
+  "id": 35,
+  "q": "Put the biggest category first."
+ },
+ {
+  "id": 36,
+  "q": "Update me on monthly sales."
+ },
+ {
+  "id": 37,
+  "q": "What is the entire revenue for 2018?"
+ },
+ {
+  "id": 38,
+  "q": "Which sellers appear again and again in the top ten?"
+ },
+ {
+  "id": 39,
+  "q": "Kill rate of orders, meaning cancellations percentage."
+ }
+]
