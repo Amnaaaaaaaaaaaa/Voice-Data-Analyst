@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/cache/
+data/logs/
+data/uploads/
+models/
+data/olist.sqlite
+data/olist_raw/
+.pytest_cache/
+eval/results/*.part

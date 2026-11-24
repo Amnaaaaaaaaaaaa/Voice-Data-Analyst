@@ -1,0 +1,23 @@
+# Web app
+fastapi>=0.110
+uvicorn>=0.29
+websockets>=12
+python-multipart>=0.0.9
+python-dotenv>=1.0
+httpx>=0.27
+# Databases (SQLite is built into Python)
+sqlalchemy>=2.0
+duckdb>=1.0
+duckdb-engine>=0.13
+psycopg[binary]>=3.1
+pymysql>=1.1
+# SQL safety + language
+sqlglot>=25
+rapidfuzz>=3.6
+jellyfish>=1.0
+numpy>=1.26
+# Local speech
+faster-whisper>=1.0
+kokoro-onnx>=0.4
+# Tests
+pytest>=8
