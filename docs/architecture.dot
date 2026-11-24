@@ -1,0 +1,42 @@
+
+digraph G {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.35; ranksep=0.38; newrank=true;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.14,0.07", color="#667085"];
+  edge [fontname="Helvetica", fontsize=9, color="#475467"];
+  LOC="#b2ddff"; API="#fff6c2"; SAFE="#fecdca"; VOICE="#fedf89"; UI="#d1fadf";
+
+  mic [label="Browser: microphone + voice-activity detection", fillcolor="#d1fadf"];
+  asr [label="1  Local speech recognition\nfaster-whisper base.en, vocabulary-biased", fillcolor="#b2ddff"];
+  qg  [label="Question guard: refuse dangerous spoken requests", fillcolor="#fecdca"];
+  corr[label="2  Domain-word correction\nsound + spelling match against real database values", fillcolor="#b2ddff"];
+  sess[label="9  Session: follow-up detection, clarification state", fillcolor="#b2ddff"];
+  route[label="3 + 4  Source routing and schema selection\n(relevant tables / columns / join paths only)", fillcolor="#b2ddff"];
+  clar[label="7  Spoken clarification\n(vague, ambiguous; max 2 rounds)", fillcolor="#fedf89"];
+  nl  [label="5  Question to SQL (dialect-aware prompt)", fillcolor="#fff6c2"];
+  sg  [label="SQL guard (sqlglot AST): one SELECT, known tables,\nno risky functions, LIMIT added", fillcolor="#fecdca"];
+  ex  [label="Executor: read-only connection, timeout, row cap", fillcolor="#b2ddff"];
+  rep [label="6  Self-repair loop (max 3 retries)", fillcolor="#fff6c2"];
+  pres[label="8  Presentation: chart + table + SQL,\nheadline built from computed numbers", fillcolor="#b2ddff"];
+  ins [label="Insight sentence (numbers verified)", fillcolor="#fff6c2"];
+  tts [label="Local text-to-speech: Kokoro-82M ONNX,\nchunks streamed to the browser", fillcolor="#b2ddff"];
+  out [label="Browser: chart, table, Show SQL, timings, audio", fillcolor="#d1fadf"];
+
+  llm [label="LLM API\nClaude / OpenAI-compatible / local Ollama", fillcolor="#fff6c2"];
+  prof[label="Schema profiler (at connect time)\nreflection, FK inference, value index,\nreference date", fillcolor="#b2ddff"];
+  db  [label="Data sources\nSQLite, PostgreSQL / MySQL,\nCSV / Parquet / JSON via DuckDB", shape=cylinder, fillcolor="#ffffff"];
+
+  mic -> asr -> qg -> corr -> sess -> route;
+  route -> nl; route -> clar [style=dashed, label=" vague"];
+  clar -> mic [style=dashed, constraint=false, label=" asks aloud, listens"];
+  nl -> sg -> ex -> pres;
+  ex -> rep [label=" error / empty", dir=both]; rep -> nl [style=dashed, constraint=false];
+  pres -> ins; pres -> tts [label=" headline first"]; ins -> tts; tts -> out; pres -> out;
+  nl -> llm [dir=both, color="#b54708", constraint=false]; ins -> llm [dir=both, color="#b54708", constraint=false];
+  ex -> db [dir=both, constraint=false]; prof -> db [constraint=false];
+  prof -> corr [style=dotted, constraint=false, label=" vocabulary"]; prof -> route [style=dotted, constraint=false, label=" schema"];
+  {rank=same; nl; llm}
+  {rank=same; ex; db}
+  {rank=same; corr; prof}
+  leg [shape=plaintext, style="", label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#b2ddff">runs locally</td><td bgcolor="#fff6c2">uses LLM API</td><td bgcolor="#fecdca">safety layer</td><td bgcolor="#fedf89">voice dialogue</td></tr></table>>];
+  out -> leg [style=invis];
+}
