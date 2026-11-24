@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Data Analyst</title>
+<style>
+:root{
+  --bg:#f5f6f8; --panel:#ffffff; --ink:#15202b; --muted:#667085; --line:#e4e7ec; --accent:#0f766e; --accent-ink:#ffffff;
+  --accent-soft:#e6f4f2; --warn:#b54708; --warn-soft:#fff4e5; --bad:#b42318; --bad-soft:#fdecea; --ok:#067647; --ok-soft:#e8f6ee;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0f1417; --panel:#171d22; --ink:#e8edf1; --muted:#95a1ad; --line:#26303a; --accent:#2dd4bf; --accent-ink:#06201d;
+        --accent-soft:#12302d; --warn:#fdb022; --warn-soft:#3a2a0c; --bad:#f97066; --bad-soft:#3a1714; --ok:#47cd89; --ok-soft:#10301f;}
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
+header .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--muted)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.ok i{background:var(--ok)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.bad i{background:var(--bad)}
+.pill.wait{background:var(--warn-soft);color:var(--warn)} .pill.wait i{background:var(--warn)}
+.layout{display:grid;grid-template-columns:320px 1fr;gap:20px;max-width:1280px;margin:0 auto;padding:20px}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;font-weight:600}
+aside .card{margin-bottom:16px}
+.src{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.src .top{display:flex;align-items:center;gap:8px}
+.src b{font-weight:600}
+.src small{color:var(--muted);display:block;word-break:break-all}
+.src button.x{margin-left:auto;border:none;background:none;color:var(--muted);cursor:pointer;font-size:16px}
+.badge{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.badge.run{background:var(--warn-soft);color:var(--warn)} .badge.fail{background:var(--bad-soft);color:var(--bad)}
+input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=text]:focus{outline:2px solid var(--accent);outline-offset:0}
+button.btn{padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+button.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;margin-top:8px}
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:12px;text-align:center;color:var(--muted);font-size:13px;margin-top:8px;cursor:pointer}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+/* main column */
+.talk{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 16px}
+#mic{width:92px;height:92px;border-radius:50%;border:none;background:var(--accent);color:var(--accent-ink);cursor:pointer;display:grid;place-items:center;
+     box-shadow:0 0 0 0 rgba(15,118,110,.4);transition:transform .1s}
+#mic:hover{transform:scale(1.04)}
+#mic svg{width:38px;height:38px}
+#mic.listening{background:var(--bad);color:#fff;animation:pulse 1.4s infinite}
+#mic.busy{background:var(--muted)}
+#mic.speaking{background:#6941c6;color:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(180,35,24,.45)}70%{box-shadow:0 0 0 22px rgba(180,35,24,0)}100%{box-shadow:0 0 0 0 rgba(180,35,24,0)}}
+#stateText{font-size:14px;color:var(--muted);min-height:20px}
+.meter{width:200px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter div{height:100%;width:0;background:var(--accent);transition:width .06s}
+.typed{display:flex;gap:8px;width:100%;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--accent);background:var(--accent-soft)}
+.tabs{display:flex;gap:6px;margin:0 0 14px}
+.tab{padding:6px 14px;border-radius:8px;border:1px solid transparent;background:none;color:var(--muted);cursor:pointer;font:inherit}
+.tab.on{background:var(--panel);border-color:var(--line);color:var(--ink);font-weight:600}
+.turn{margin-bottom:16px}
+.turn .q{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.turn .q .you{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.turn .q .said{font-size:17px;font-weight:600}
+.fix{display:inline-flex;gap:6px;align-items:center;font-size:12px;background:var(--accent-soft);color:var(--accent);padding:2px 9px;border-radius:999px}
+.fix s{opacity:.7}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;font-size:12px;color:var(--muted)}
+.meta span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 8px}
+.answer{font-size:16px;margin:10px 0;padding:12px 14px;background:var(--accent-soft);border-radius:10px}
+.answer.refused{background:var(--bad-soft)} .answer.clar{background:var(--warn-soft)}
+.answer p{margin:0 0 4px}
+.viz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-top:10px}
+@media (max-width:1100px){.viz{grid-template-columns:1fr}}
+.chartbox{position:relative;height:300px;border:1px solid var(--line);border-radius:10px;padding:8px}
+.tablebox{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--panel);color:var(--muted);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px}
+pre.sql{margin:8px 0 0;padding:12px;background:#0d1b2a;color:#d6e4f0;border-radius:10px;overflow:auto;font:12.5px/1.55 var(--mono)}
+.timing{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.timing span{font-size:11.5px;padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.timing span.hi{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.tw{width:100%;font-size:13px}
+.tw td,.tw th{white-space:normal}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎙️ Voice Data Analyst</h1>
+  <span class="sp"></span>
+  <span class="pill" id="pLLM"><i></i><span>LLM</span></span>
+  <span class="pill" id="pASR"><i></i><span>Speech recognition</span></span>
+  <span class="pill" id="pTTS"><i></i><span>Voice</span></span>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="card">
+      <h2>Data sources</h2>
+      <div id="sources"><div class="hint">Loading…</div></div>
+      <input type="text" id="conn" placeholder="Connection string or file path" autocomplete="off">
+      <div class="row"><button class="btn primary" id="btnConn" style="flex:1">Connect</button></div>
+      <div class="hint">e.g. <code>postgresql://user:pass@host/db</code>, <code>mysql://…</code>, <code>C:\data\shop.sqlite</code></div>
+      <div class="drop" id="drop">Drop CSV / Parquet / JSON / SQLite files here<br>or click to choose<input type="file" id="file" multiple hidden></div>
+      <div class="hint" id="connMsg"></div>
+    </div>
+    <div class="card">
+      <h2>Voice</h2>
+      <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="handsfree" checked> Listen again automatically after a clarifying question</label>
+      <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px"><input type="checkbox" id="speakOn" checked> Speak answers aloud</label>
+      <div class="hint">Tip: hold <b>Space</b> or click the microphone. Interrupt me by clicking it while I'm talking.</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="card talk">
+      <button id="mic" aria-label="Ask a question by voice"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button>
+      <div id="stateText">Connecting…</div>
+      <div class="meter"><div id="level"></div></div>
+      <div class="typed"><input type="text" id="typed" placeholder="…or type a question and press Enter" autocomplete="off"><button class="btn" id="btnSend">Ask</button></div>
+      <div class="chips" id="examples"></div>
+    </div>
+
+    <div class="tabs" style="margin-top:18px"><button class="tab on" data-t="chat">Conversation</button><button class="tab" data-t="metrics">Latency &amp; metrics</button><button class="tab" data-t="schema">Schema</button></div>
+    <div id="chat"><div class="empty">Ask a question about your data out loud — for example “which product categories made the most money last quarter?”</div></div>
+    <div id="metrics" hidden></div>
+    <div id="schema" hidden></div>
+  </main>
+</div>
+
+<script src="/vendor/chart.umd.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let ws, status = {}, mode = 'idle'; // idle | listening | busy | speaking
+let curTurn = null, awaiting = false, charts = [];
+
+/* ---------- state text ---------- */
+function setMode(m, text){
+  mode = m; const mic = $('#mic');
+  mic.className = m === 'idle' ? '' : m;
+  $('#stateText').textContent = text || ({idle:'Click the microphone and ask a question', listening:'Listening…', busy:'Working…', speaking:'Speaking… (click to interrupt)'}[m]);
+}
+
+/* ---------- websocket ---------- */
+function connectWS(){
+  ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
+  ws.onopen = () => setMode('idle');
+  ws.onclose = () => { setMode('busy', 'Connection lost — retrying…'); setTimeout(connectWS, 1500); };
+  ws.onmessage = ev => onEvent(JSON.parse(ev.data));
+}
+function send(o){ if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+
+function newTurn(text){
+  const t = el('div', 'card turn');
+  t.innerHTML = `<div class="q"><span class="you">You</span><span class="said"></span><span class="fixes"></span></div><div class="meta"></div><div class="answer" hidden></div><div class="viz" hidden></div><div class="det"></div><div class="timing"></div>`;
+  t.querySelector('.said').textContent = text || '…';
+  const chat = $('#chat'); if (chat.querySelector('.empty')) chat.innerHTML = '';
+  chat.prepend(t); return t;
+}
+function addMeta(t, txt, cls){ const s = el('span', cls || '', esc(txt)); t.querySelector('.meta').append(s); }
+function say(t, txt, cls){
+  const a = t.querySelector('.answer'); a.hidden = false; if (cls) a.classList.add(cls);
+  const p = el('p'); p.textContent = txt; a.append(p);
+}
+
+function onEvent(m){
+  switch(m.type){
+    case 'status': if (m.stage === 'transcribing') setMode('busy', 'Transcribing (local Whisper)…'); else setMode('busy', 'Thinking…'); break;
+    case 'transcript': curTurn = newTurn(m.text); break;
+    case 'corrected': {
+      if (!curTurn) break;
+      curTurn.querySelector('.said').textContent = m.original;
+      const f = curTurn.querySelector('.fixes');
+      (m.changes || []).forEach(c => f.append(el('span', 'fix', `<s>${esc(c.span)}</s> → ${esc(c.value)}`)));
+      break; }
+    case 'routed': if (curTurn){ addMeta(curTurn, `source: ${m.source} (${m.dialect})`); addMeta(curTurn, `tables: ${m.tables.join(', ')}`); } break;
+    case 'repair': if (curTurn) addMeta(curTurn, m.kind === 'transpile' ? 'dialect translated' : `self-repair #${m.attempt}: ${(m.error||'').slice(0,70)}`, ''); break;
+    case 'result': renderResult(curTurn, m); break;
+    case 'say': if (curTurn) say(curTurn, m.text); break;
+    case 'audio': if (!speakOn()) break; enqueueAudio(m); break;
+    case 'say_browser': if (speakOn()) browserSpeak(m.text); break;
+    case 'clarify': awaiting = true; renderClarify(curTurn, m); break;
+    case 'refused': if (curTurn){ curTurn.querySelector('.answer').classList.add('refused'); addMeta(curTurn, 'refused: ' + m.category, ''); } break;
+    case 'warn': console.warn(m.message); break;
+    case 'error': setMode('idle', m.message); break;
+    case 'done': if (curTurn) renderTimings(curTurn, m.timings); break;
+    case 'turn_done': awaiting = m.awaiting; afterTurn(); break;
+    case 'reset': break;
+  }
+}
+
+function renderClarify(t, m){
+  if (!t) return;
+  t.querySelector('.answer').classList.add('clar');
+  const box = el('div', 'opts');
+  (m.options || []).forEach(o => { const b = el('button', 'chip', esc(o)); b.onclick = () => { stopSpeaking(); ask(o); }; box.append(b); });
+  t.querySelector('.det').append(box);
+}
+
+function renderResult(t, m){
+  if (!t) return;
+  const viz = t.querySelector('.viz');
+  const showViz = m.chart || (m.rows && m.rows.length > 1);
+  if (showViz) viz.hidden = false;
+  if (m.chart){
+    const box = el('div', 'chartbox'); const cv = el('canvas'); box.append(cv); viz.append(box);
+    const palette = ['#0f766e','#6941c6','#dc6803','#1570ef','#c11574','#4e5ba6'];
+    const c = m.chart;
+    charts.push(new Chart(cv, {
+      type: c.type,
+      data: { labels: c.labels, datasets: c.series.map((s, i) => ({ label: s.name, data: s.data, backgroundColor: palette[i % 6] + (c.type === 'bar' ? 'cc' : '33'), borderColor: palette[i % 6], borderWidth: 2, tension: .25, pointRadius: c.labels.length > 40 ? 0 : 3, fill: false })) },
+      options: { indexAxis: c.horizontal ? 'y' : 'x', responsive: true, maintainAspectRatio: false,
+        plugins: { title: { display: true, text: c.title }, legend: { display: c.series.length > 1 } },
+        scales: { [c.horizontal ? 'x' : 'y']: { beginAtZero: true }, [c.horizontal ? 'y' : 'x']: { ticks: { autoSkip: true, maxRotation: 45 } } } }
+    }));
+  }
+  if (m.rows && m.rows.length){
+    const box = el('div', 'tablebox');
+    const tb = el('table'); let h = '<thead><tr>' + m.cols.map(c => `<th>${esc(c)}</th>`).join('') + '</tr></thead><tbody>';
+    m.rows.slice(0, 100).forEach(r => { h += '<tr>' + r.map(v => typeof v === 'number' ? `<td class="n">${Number.isInteger(v) ? v.toLocaleString() : v.toLocaleString(undefined, {maximumFractionDigits: 2})}</td>` : `<td>${esc(v)}</td>`).join('') + '</tr>'; });
+    tb.innerHTML = h + '</tbody>'; box.append(tb); viz.append(box);
+    if (!m.chart) viz.style.gridTemplateColumns = '1fr';
+  }
+  const d = el('details', '', `<summary>Show SQL</summary><pre class="sql"></pre>`);
+  d.querySelector('pre').textContent = m.sql;
+  if (m.attempts && m.attempts.length){
+    const w = el('div', 'hint', `Self-repair: ${m.attempts.length} earlier attempt(s) failed — ` + m.attempts.map(a => esc((a.error||'').slice(0, 80))).join(' · '));
+    d.append(w);
+  }
+  if (m.assumptions && m.assumptions.length){ d.append(el('div', 'hint', 'Assumptions: ' + esc(m.assumptions.join('; ')))); }
+  if (m.truncated) d.append(el('div', 'hint', 'Result truncated at the row limit.'));
+  t.querySelector('.det').append(d);
+}
+
+function renderTimings(t, tm){
+  const names = {asr_ms:'speech recognition', correction_ms:'word correction', schema_ms:'schema selection', llm_sql_ms:'SQL generation', repair_ms:'SQL check + repair', execute_ms:'query', explain_ms:'insight', tts_ms:'voice synthesis', time_to_first_audio_ms:'⏱ end of question → first audio', total_ms:'total'};
+  const box = t.querySelector('.timing'); box.innerHTML = '';
+  Object.keys(names).forEach(k => { if (tm[k] !== undefined) box.append(el('span', k === 'time_to_first_audio_ms' ? 'hi' : '', `${names[k]}: ${tm[k] >= 1000 ? (tm[k]/1000).toFixed(2)+' s' : Math.round(tm[k])+' ms'}`)); });
+}
+
+function afterTurn(){
+  if (audioActive()) { setMode('speaking'); return; }
+  finishIdle();
+}
+function finishIdle(){
+  setMode('idle');
+  if (awaiting && $('#handsfree').checked && !audioActive()) { awaiting = false; setTimeout(startListening, 350); }
+}
+
+/* ---------- speaking ---------- */
+const speakOn = () => $('#speakOn').checked;
+let actx = null, playhead = 0, srcs = [];
+function ctx(){ if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; }
+function audioActive(){ return srcs.length > 0 || (window.speechSynthesis && speechSynthesis.speaking); }
+function enqueueAudio(m){
+  const c = ctx(); const bin = atob(m.pcm); const n = bin.length / 2; const f = new Float32Array(n);
+  for (let i = 0; i < n; i++){ let v = bin.charCodeAt(2*i) | (bin.charCodeAt(2*i+1) << 8); if (v > 32767) v -= 65536; f[i] = v / 32768; }
+  const buf = c.createBuffer(1, n, m.sr); buf.copyToChannel(f, 0);
+  const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination);
+  const t0 = Math.max(c.currentTime + 0.03, playhead); s.start(t0); playhead = t0 + buf.duration;
+  srcs.push(s); setMode('speaking');
+  s.onended = () => { srcs = srcs.filter(x => x !== s); if (!srcs.length && mode === 'speaking') { finishIdle(); } };
+}
+function browserSpeak(text){
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US';
+  u.onend = () => { if (!speechSynthesis.speaking) finishIdle(); };
+  setMode('speaking'); speechSynthesis.speak(u);
+}
+function stopSpeaking(){
+  srcs.forEach(s => { try { s.onended = null; s.stop(); } catch(e){} }); srcs = []; playhead = 0;
+  if (window.speechSynthesis) speechSynthesis.cancel();
+}
+
+/* ---------- microphone + voice activity detection ---------- */
+let stream, node, src, listening = false, vad = null;
+const workletCode = `class P extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0}
+process(i){const c=i[0][0];if(c){this.b.push(new Float32Array(c));this.n+=c.length;if(this.n>=2048){const o=new Float32Array(this.n);let k=0;for(const x of this.b){o.set(x,k);k+=x.length}this.port.postMessage(o,[o.buffer]);this.b=[];this.n=0}}return true}}
+registerProcessor('cap',P);`;
+
+async function initMic(){
+  if (node) return;
+  stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true, channelCount:1}});
+  const c = ctx();
+  await c.audioWorklet.addModule(URL.createObjectURL(new Blob([workletCode], {type:'application/javascript'})));
+  src = c.createMediaStreamSource(stream); node = new AudioWorkletNode(c, 'cap'); src.connect(node);
+  node.port.onmessage = e => onChunk(e.data);
+}
+function toPCM16(f32, inRate){
+  const ratio = inRate / 16000, n = Math.floor(f32.length / ratio), out = new Int16Array(n);
+  for (let i = 0; i < n; i++){ const a = Math.floor(i * ratio), b = Math.min(f32.length, Math.floor((i + 1) * ratio)); let s = 0; for (let k = a; k < b; k++) s += f32[k]; s /= Math.max(1, b - a); out[i] = Math.max(-1, Math.min(1, s)) * 32767; }
+  return out;
+}
+const rms = f => { let s = 0; for (let i = 0; i < f.length; i++) s += f[i]*f[i]; return Math.sqrt(s / f.length); };
+
+async function startListening(){
+  if (!ws || ws.readyState !== 1) return;
+  stopSpeaking();
+  try { await initMic(); } catch(e){ setMode('idle', 'Microphone blocked — allow it in the browser, or type your question.'); return; }
+  vad = { calib: [], floor: 0.01, thr: 0.02, pre: [], speech: false, hot: 0, quiet: 0, chunks: 0, started: performance.now() };
+  listening = true; setMode('listening'); send({type:'discard'});
+}
+function stopListening(sendEnd){
+  if (!listening) return; listening = false; $('#level').style.width = '0';
+  if (sendEnd) { send({type:'end'}); setMode('busy', 'Transcribing (local Whisper)…'); } else { send({type:'discard'}); setMode('idle'); }
+}
+function onChunk(f32){
+  if (!listening) return;
+  const r = rms(f32); $('#level').style.width = Math.min(100, r * 600) + '%';
+  const pcm = toPCM16(f32, actx.sampleRate); const v = vad; v.chunks++;
+  if (v.calib.length < 6){ v.calib.push(r); if (v.calib.length === 6){ const s = [...v.calib].sort((a,b)=>a-b); v.floor = s[2]; v.thr = Math.max(0.018, v.floor * 3.2); } v.pre.push(pcm); return; }
+  if (!v.speech){
+    v.pre.push(pcm); if (v.pre.length > 10) v.pre.shift();
+    if (r > v.thr){ if (++v.hot >= 3){ v.speech = true; v.quiet = 0; v.pre.forEach(p => ws.send(p.buffer)); v.pre = []; } } else v.hot = 0;
+    if (performance.now() - v.started > 9000){ stopListening(false); setMode('idle', "I didn't hear anything. Click the microphone to try again."); }
+  } else {
+    ws.send(pcm.buffer);
+    if (r < v.thr * 0.6) v.quiet++; else v.quiet = 0;
+    if (v.quiet >= 17 || v.chunks > 600) stopListening(true);    // ~0.7 s of silence ends the question
+  }
+}
+
+/* ---------- asking ---------- */
+function ask(text){
+  if (!text.trim()) return; stopSpeaking(); awaiting = false;
+  setMode('busy', 'Thinking…'); send({type:'text', text});
+}
+$('#mic').onclick = () => {
+  if (mode === 'listening') return stopListening(!!(vad && vad.speech));
+  if (mode === 'speaking') { stopSpeaking(); return setMode('idle'); }
+  if (mode === 'busy') return;
+  startListening();
+};
+document.addEventListener('keydown', e => { if (e.code === 'Space' && e.target.tagName !== 'INPUT' && !e.repeat && mode === 'idle') { e.preventDefault(); startListening(); } });
+document.addEventListener('keyup', e => { if (e.code === 'Space' && e.target.tagName !== 'INPUT' && mode === 'listening') { e.preventDefault(); stopListening(!!(vad && vad.speech)); } });
+$('#typed').addEventListener('keydown', e => { if (e.key === 'Enter'){ ask(e.target.value); e.target.value = ''; } });
+$('#btnSend').onclick = () => { const i = $('#typed'); ask(i.value); i.value = ''; };
+
+/* ---------- sources ---------- */
+async function refresh(){
+  let s; try { s = await (await fetch('/api/status')).json(); } catch(e){ return; }
+  status = s;
+  const pill = (id, ok, wait, label) => { const p = $(id); p.className = 'pill ' + (ok ? 'ok' : wait ? 'wait' : 'bad'); p.querySelector('span').textContent = label; };
+  pill('#pLLM', s.llm.configured, false, s.llm.configured ? 'LLM: ' + s.llm.model : 'LLM: no API key');
+  pill('#pASR', s.asr.ready, !s.asr.error, s.asr.ready ? 'Whisper ' + s.asr.model + ' (local)' : s.asr.error ? 'Speech recognition missing' : 'Loading speech model…');
+  pill('#pTTS', s.tts.ready, !s.tts.error, s.tts.ready ? 'Kokoro voice (local)' : s.tts.error ? 'Voice: browser fallback' : 'Loading voice…');
+  const box = $('#sources'); box.innerHTML = '';
+  if (!s.sources.length) box.innerHTML = '<div class="hint">No data connected yet.</div>';
+  s.sources.forEach(x => {
+    const d = el('div', 'src'); const st = x.state === 'ready' ? '' : x.state === 'failed' ? 'fail' : 'run';
+    const sum = x.summary ? `${x.summary.tables.length} tables${x.summary.partial ? ' (partial profile)' : ''}` : (x.error || 'profiling…');
+    d.innerHTML = `<div class="top"><b>${esc(x.name)}</b><span class="badge ${st}">${x.state === 'ready' ? esc(x.dialect) : esc(x.state)}</span><button class="x" title="Remove">✕</button></div><small>${esc(sum)}</small>`;
+    d.querySelector('.x').onclick = async () => { await fetch('/api/sources/' + x.id, {method:'DELETE'}); refresh(); };
+    d.querySelector('b').style.cursor = 'pointer'; d.querySelector('b').onclick = () => showSchema(x.id);
+    box.append(d);
+  });
+  if (!$('#examples').children.length) buildExamples();
+}
+async function connect(){
+  const v = $('#conn').value.trim(); if (!v) return; $('#connMsg').textContent = 'Connecting…';
+  const r = await fetch('/api/sources', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({spec: v})});
+  const j = await r.json(); $('#connMsg').textContent = r.ok ? 'Connected. Reading the schema…' : (j.detail || 'Failed'); if (r.ok) $('#conn').value = ''; refresh();
+}
+$('#btnConn').onclick = connect; $('#conn').addEventListener('keydown', e => { if (e.key === 'Enter') connect(); });
+async function uploadFiles(files){
+  if (!files.length) return; $('#connMsg').textContent = 'Uploading…';
+  const fd = new FormData(); [...files].forEach(f => fd.append('files', f));
+  const r = await fetch('/api/upload', {method:'POST', body: fd}); const j = await r.json();
+  $('#connMsg').textContent = r.ok ? 'Loaded. Reading the schema…' : (j.detail || 'Failed'); refresh();
+}
+const drop = $('#drop'); drop.onclick = () => $('#file').click(); $('#file').onchange = e => uploadFiles(e.target.files);
+['dragenter','dragover'].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => uploadFiles(e.dataTransfer.files));
+
+function buildExamples(){
+  const ex = ['What data do you have?', 'How many orders are there per month?', 'Which product categories bring in the most revenue?', 'Who are the best customers?', 'Now break it down by month'];
+  const box = $('#examples'); ex.forEach(t => { const c = el('button', 'chip', esc(t)); c.onclick = () => ask(t); box.append(c); });
+}
+
+/* ---------- tabs: metrics + schema ---------- */
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  ['chat','metrics','schema'].forEach(id => $('#' + id).hidden = id !== b.dataset.t);
+  if (b.dataset.t === 'metrics') loadMetrics();
+  if (b.dataset.t === 'schema' && !$('#schema').innerHTML) { const f = (status.sources || []).find(s => s.state === 'ready'); if (f) showSchema(f.id); }
+});
+async function loadMetrics(){
+  const m = await (await fetch('/api/metrics')).json(); const box = $('#metrics');
+  const names = {asr_ms:'Speech recognition (local ASR)', correction_ms:'Domain-word correction', schema_ms:'Schema selection + routing', llm_sql_ms:'SQL generation (LLM)', repair_ms:'SQL validation + repair', execute_ms:'Query execution', explain_ms:'Insight sentence (LLM)', tts_ms:'Voice synthesis (local TTS)', time_to_first_audio_ms:'End of question → first audio', total_ms:'End of question → everything finished'};
+  let h = `<div class="card"><h2>Stage latency over the last ${m.turns} turns (ms)</h2><table class="tw"><thead><tr><th>Stage</th><th>n</th><th>median</th><th>p90</th><th>max</th></tr></thead><tbody>`;
+  Object.keys(names).forEach(k => { const s = m.stages[k]; if (s) h += `<tr><td>${names[k]}</td><td>${s.n}</td><td>${Math.round(s.median)}</td><td>${Math.round(s.p90)}</td><td>${Math.round(s.max)}</td></tr>`; });
+  box.innerHTML = h + '</tbody></table><div class="hint">Time is measured from the moment the end of the spoken question reaches the server. Full evaluation: <code>python -m eval.run_all</code>.</div></div>';
+}
+async function showSchema(sid){
+  const box = $('#schema'); const r = await fetch(`/api/sources/${sid}/schema`); if (!r.ok){ box.innerHTML = '<div class="empty">Schema not ready yet.</div>'; return; }
+  const j = await r.json();
+  let h = `<div class="card"><h2>Profiled schema</h2>` + (j.anchor ? `<div class="hint">Reference date for “last month/quarter/year”: <b>${esc(String(j.anchor.max).slice(0,10))}</b> (${esc(j.anchor.table)}.${esc(j.anchor.column)})</div>` : '') + '<table class="tw"><thead><tr><th>Table</th><th>Rows</th><th>Columns</th><th>Links</th></tr></thead><tbody>';
+  j.tables.forEach(t => { h += `<tr><td><b>${esc(t.name)}</b></td><td>${t.rows ?? ''}</td><td>${t.columns.map(c => esc(c.name) + (c.pk ? ' 🔑' : '')).join(', ')}</td><td>${t.fks.map(f => esc(f.cols.join(',') + ' → ' + f.to) + (f.inferred ? ' (inferred)' : '')).join('<br>')}</td></tr>`; });
+  box.innerHTML = h + '</tbody></table></div>';
+}
+
+connectWS(); refresh(); setInterval(refresh, 2500);
+</script>
+</body>
+</html>
