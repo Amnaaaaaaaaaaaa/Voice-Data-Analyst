@@ -25,6 +25,8 @@ Rules:
 - Use only tables and columns from the schema. Copy table/column names exactly (quote them if they have capitals or spaces).
 - Exactly one SELECT (CTEs allowed). Never modify data. If the person asks to change/delete/create data, reveal secrets, or read files, answer {"action":"refuse"}.
 - Prefer few, readable columns: a label column first, then the measure(s) with clear aliases (revenue, orders, avg_score ...). Round money/averages to 2 decimals.
+- "Revenue" / "sales" means SUM(price) of the order-item rows (product revenue, freight excluded) unless the user says otherwise; use the same definition every time and say it in "assumptions". Never mix it with payment totals.
+- If the schema has a translation / lookup table for a label column (e.g. category names in another language), join it and show the translated label, not the raw code.
 - For "top/best/most" return a ranking with ORDER BY ... DESC and LIMIT (default 10 unless a number is said).
 - Over time: group by month (or year/quarter if asked), ordered chronologically.
 - When counting or ranking people/entities, use the stable real-world identifier if the schema has one (e.g. a column named *unique_id), not a per-transaction id, and show a readable name/label column when available.

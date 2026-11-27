@@ -18,6 +18,22 @@ DEFAULT_MODELS = {"anthropic": "claude-haiku-4-5-20251001", "openai": "gpt-4o-mi
 DEFAULT_URLS = {"anthropic": "https://api.anthropic.com", "openai": "https://api.openai.com/v1", "ollama": "http://localhost:11434/v1"}
 
 
+def _retry_delay(resp, attempt: int) -> float:
+    """Honour the provider's Retry-After (or 'try again in 3.2s') on rate limits, capped so a demo never hangs."""
+    import re
+    try:
+        ra = resp.headers.get("retry-after")
+        if ra:
+            return min(float(ra) + 0.5, 10.0)
+        m = re.search(r"try again in ([0-9.]+)\s*(ms|s)", resp.text or "", re.I)
+        if m:
+            secs = float(m.group(1)) / (1000 if m.group(2).lower() == "ms" else 1)
+            return min(secs + 0.5, 10.0)
+    except Exception:  # noqa: BLE001
+        pass
+    return 1.5 * (attempt + 1)
+
+
 class LLMError(Exception):
     pass
 
@@ -46,20 +62,20 @@ class LLM:
             raise LLMError("No LLM API key set. Set LLM_API_KEY (or ANTHROPIC_API_KEY), or use LLM_PROVIDER=ollama.")
         self.calls += 1
         last = None
-        for attempt in range(3):
+        for attempt in range(4):
             try:
                 if self.provider == "anthropic":
                     return self._anthropic(system, user, max_tokens, temperature, timeout or self.timeout)
                 return self._openai(system, user, max_tokens, temperature, timeout or self.timeout)
             except httpx.HTTPStatusError as e:
                 last = e
-                if e.response.status_code in (408, 429, 500, 502, 503, 529) and attempt < 2:
-                    time.sleep(1.5 * (attempt + 1))
+                if e.response.status_code in (408, 429, 500, 502, 503, 529) and attempt < 3:
+                    time.sleep(_retry_delay(e.response, attempt))
                     continue
                 raise LLMError(f"LLM HTTP {e.response.status_code}: {e.response.text[:300]}") from e
             except httpx.HTTPError as e:
                 last = e
-                if attempt < 2:
+                if attempt < 3:
                     time.sleep(1.0)
                     continue
                 raise LLMError(f"LLM request failed: {e!r}") from e
