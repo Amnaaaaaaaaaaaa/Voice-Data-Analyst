@@ -1,0 +1,297 @@
+{
+ "mode": "audio",
+ "llm": "openai:openai/gpt-oss-120b",
+ "asr": "tiny.en",
+ "stages": {
+  "asr_ms": {
+   "median": 1055.1,
+   "p90": 1383.7,
+   "max": 1535.7,
+   "n": 19
+  },
+  "correction_ms": {
+   "median": 96.8,
+   "p90": 258.0,
+   "max": 265.5,
+   "n": 19
+  },
+  "schema_ms": {
+   "median": 3.0,
+   "p90": 4.1,
+   "max": 4.8,
+   "n": 19
+  },
+  "llm_sql_ms": {
+   "median": 2174.7,
+   "p90": 3444.0,
+   "max": 3699.2,
+   "n": 19
+  },
+  "repair_ms": {
+   "median": 12.0,
+   "p90": 25.2,
+   "max": 68.3,
+   "n": 19
+  },
+  "execute_ms": {
+   "median": 225.3,
+   "p90": 1326.8,
+   "max": 1665.7,
+   "n": 19
+  },
+  "explain_ms": {
+   "median": 0.0,
+   "p90": 0.0,
+   "max": 0.0,
+   "n": 19
+  },
+  "tts_ms": {
+   "median": 14950.1,
+   "p90": 24498.4,
+   "max": 26036.4,
+   "n": 19
+  },
+  "time_to_first_audio_ms": {
+   "median": 6672.2,
+   "p90": 10054.3,
+   "max": 10179.8,
+   "n": 19
+  },
+  "total_ms": {
+   "median": 18038.6,
+   "p90": 30559.7,
+   "max": 30788.0,
+   "n": 19
+  }
+ },
+ "runs": [
+  {
+   "asr_ms": 677.0,
+   "correction_ms": 90.5,
+   "schema_ms": 2.1,
+   "llm_sql_ms": 1448.0,
+   "execute_ms": 321.4,
+   "repair_ms": 6.0,
+   "tts_ms": 9238.3,
+   "time_to_first_audio_ms": 3464.6,
+   "explain_ms": 0.0,
+   "total_ms": 11786.3
+  },
+  {
+   "asr_ms": 594.9,
+   "correction_ms": 5.5,
+   "schema_ms": 1.5,
+   "llm_sql_ms": 1319.7,
+   "execute_ms": 31.7,
+   "repair_ms": 5.6,
+   "tts_ms": 3283.6,
+   "time_to_first_audio_ms": 5243.2,
+   "explain_ms": 0.0,
+   "total_ms": 5243.3
+  },
+  {
+   "asr_ms": 793.8,
+   "correction_ms": 96.8,
+   "schema_ms": 3.8,
+   "llm_sql_ms": 1909.0,
+   "execute_ms": 117.1,
+   "repair_ms": 7.6,
+   "tts_ms": 9189.6,
+   "time_to_first_audio_ms": 4299.4,
+   "explain_ms": 0.0,
+   "total_ms": 12119.3
+  },
+  {
+   "asr_ms": 983.6,
+   "correction_ms": 93.0,
+   "schema_ms": 1.7,
+   "llm_sql_ms": 2174.7,
+   "execute_ms": 125.6,
+   "repair_ms": 4.3,
+   "tts_ms": 12596.1,
+   "time_to_first_audio_ms": 5176.2,
+   "explain_ms": 0.0,
+   "total_ms": 15980.1
+  },
+  {
+   "asr_ms": 1144.0,
+   "correction_ms": 67.3,
+   "schema_ms": 4.8,
+   "llm_sql_ms": 2686.7,
+   "execute_ms": 60.8,
+   "repair_ms": 68.3,
+   "tts_ms": 2669.4,
+   "time_to_first_audio_ms": 6702.0,
+   "explain_ms": 0.0,
+   "total_ms": 6702.1
+  },
+  {
+   "asr_ms": 1043.7,
+   "correction_ms": 39.8,
+   "schema_ms": 3.1,
+   "llm_sql_ms": 1698.9,
+   "execute_ms": 2.2,
+   "repair_ms": 4.1,
+   "tts_ms": 2304.9,
+   "time_to_first_audio_ms": 5097.5,
+   "explain_ms": 0.0,
+   "total_ms": 5097.5
+  },
+  {
+   "asr_ms": 1045.9,
+   "correction_ms": 199.1,
+   "schema_ms": 2.4,
+   "llm_sql_ms": 2353.3,
+   "execute_ms": 623.0,
+   "repair_ms": 17.1,
+   "tts_ms": 19159.5,
+   "time_to_first_audio_ms": 6127.7,
+   "explain_ms": 0.0,
+   "total_ms": 23402.4
+  },
+  {
+   "asr_ms": 1100.1,
+   "correction_ms": 165.9,
+   "schema_ms": 3.6,
+   "llm_sql_ms": 3253.4,
+   "execute_ms": 1665.7,
+   "repair_ms": 22.5,
+   "tts_ms": 19999.9,
+   "time_to_first_audio_ms": 8722.7,
+   "explain_ms": 0.0,
+   "total_ms": 26214.0
+  },
+  {
+   "asr_ms": 1119.0,
+   "correction_ms": 156.7,
+   "schema_ms": 2.6,
+   "llm_sql_ms": 2446.6,
+   "execute_ms": 670.6,
+   "repair_ms": 17.8,
+   "tts_ms": 6011.2,
+   "time_to_first_audio_ms": 6672.2,
+   "explain_ms": 0.0,
+   "total_ms": 10425.9
+  },
+  {
+   "asr_ms": 1033.0,
+   "correction_ms": 123.5,
+   "schema_ms": 3.0,
+   "llm_sql_ms": 1676.8,
+   "execute_ms": 6.6,
+   "repair_ms": 5.2,
+   "tts_ms": 9476.7,
+   "time_to_first_audio_ms": 6800.4,
+   "explain_ms": 0.0,
+   "total_ms": 12326.2
+  },
+  {
+   "asr_ms": 1055.1,
+   "correction_ms": 0.7,
+   "schema_ms": 4.1,
+   "llm_sql_ms": 2695.1,
+   "execute_ms": 319.1,
+   "repair_ms": 8.3,
+   "tts_ms": 16734.8,
+   "time_to_first_audio_ms": 6961.7,
+   "explain_ms": 0.0,
+   "total_ms": 20819.0
+  },
+  {
+   "asr_ms": 1060.9,
+   "correction_ms": 172.5,
+   "schema_ms": 3.8,
+   "llm_sql_ms": 1963.5,
+   "execute_ms": 33.6,
+   "repair_ms": 18.8,
+   "tts_ms": 6825.9,
+   "time_to_first_audio_ms": 4814.3,
+   "explain_ms": 0.0,
+   "total_ms": 10080.8
+  },
+  {
+   "asr_ms": 1067.8,
+   "correction_ms": 108.4,
+   "schema_ms": 3.8,
+   "llm_sql_ms": 1665.8,
+   "execute_ms": 225.3,
+   "repair_ms": 12.0,
+   "tts_ms": 14950.1,
+   "time_to_first_audio_ms": 5030.0,
+   "explain_ms": 0.0,
+   "total_ms": 18038.6
+  },
+  {
+   "asr_ms": 1040.1,
+   "correction_ms": 0.3,
+   "schema_ms": 2.4,
+   "llm_sql_ms": 2158.2,
+   "execute_ms": 834.9,
+   "repair_ms": 15.4,
+   "tts_ms": 24498.4,
+   "time_to_first_audio_ms": 7522.0,
+   "explain_ms": 0.0,
+   "total_ms": 28552.0
+  },
+  {
+   "asr_ms": 946.6,
+   "correction_ms": 61.6,
+   "schema_ms": 0.8,
+   "llm_sql_ms": 1926.9,
+   "execute_ms": 21.7,
+   "repair_ms": 4.2,
+   "tts_ms": 20528.2,
+   "time_to_first_audio_ms": 5469.1,
+   "explain_ms": 0.0,
+   "total_ms": 23491.0
+  },
+  {
+   "asr_ms": 1269.0,
+   "correction_ms": 0.6,
+   "schema_ms": 3.6,
+   "llm_sql_ms": 2521.2,
+   "execute_ms": 1326.8,
+   "repair_ms": 13.1,
+   "tts_ms": 16822.6,
+   "time_to_first_audio_ms": 8945.1,
+   "explain_ms": 0.0,
+   "total_ms": 21958.3
+  },
+  {
+   "asr_ms": 1535.7,
+   "correction_ms": 179.3,
+   "schema_ms": 4.1,
+   "llm_sql_ms": 3444.0,
+   "execute_ms": 250.1,
+   "repair_ms": 17.1,
+   "tts_ms": 17726.8,
+   "time_to_first_audio_ms": 10054.3,
+   "explain_ms": 0.0,
+   "total_ms": 23159.4
+  },
+  {
+   "asr_ms": 1383.7,
+   "correction_ms": 258.0,
+   "schema_ms": 2.3,
+   "llm_sql_ms": 3011.7,
+   "execute_ms": 87.4,
+   "repair_ms": 6.4,
+   "tts_ms": 26036.4,
+   "time_to_first_audio_ms": 9495.9,
+   "explain_ms": 0.0,
+   "total_ms": 30788.0
+  },
+  {
+   "asr_ms": 1376.4,
+   "correction_ms": 265.5,
+   "schema_ms": 2.1,
+   "llm_sql_ms": 3699.2,
+   "execute_ms": 1180.3,
+   "repair_ms": 25.2,
+   "tts_ms": 24003.6,
+   "time_to_first_audio_ms": 10179.8,
+   "explain_ms": 0.0,
+   "total_ms": 30559.7
+  }
+ ]
+}

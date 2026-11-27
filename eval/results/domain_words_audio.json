@@ -1,0 +1,855 @@
+{
+ "mode": "audio (Kokoro -> Whisper)",
+ "n": 120,
+ "raw_nobias": 26,
+ "raw_bias": 40,
+ "corr_nobias": 66,
+ "corr_bias": 78,
+ "rows": [
+  {
+   "gold": "presidente prudente",
+   "said": "how many orders came from presidente prudente",
+   "whisper": "How many orders came from President Prudent?",
+   "whisper_biased": "How many orders came from President Prudent?",
+   "corrected": "How many orders came from presidente prudente?"
+  },
+  {
+   "gold": "santana de parnaiba",
+   "said": "give me the top products for santana de parnaiba",
+   "whisper": "Give me the top products for centana de parneba.",
+   "whisper_biased": "Give me the top products for santana de perneba.",
+   "corrected": "Give me the top products for santana de parnaiba."
+  },
+  {
+   "gold": "cama mesa banho",
+   "said": "give me the top products for cama mesa banho",
+   "whisper": "Give me the top products for Kama Mesa Banjo.",
+   "whisper_biased": "Give me the top products for kama masa banjo.",
+   "corrected": "Give me the top products for cama_mesa_banho."
+  },
+  {
+   "gold": "belem",
+   "said": "show me the average price in belem",
+   "whisper": "Show me the average price and below.",
+   "whisper_biased": "Show me the average price and blum.",
+   "corrected": "Show me the average price and below."
+  },
+  {
+   "gold": "contagem",
+   "said": "give me the top products for contagem",
+   "whisper": "Give me the top products for Contagem.",
+   "whisper_biased": "Give me the top products for contagion.",
+   "corrected": "Give me the top products for Contagem."
+  },
+  {
+   "gold": "sao paulo",
+   "said": "how many customers are in sao paulo",
+   "whisper": "How many customers are in Sao Paulo?",
+   "whisper_biased": "How many customers are in sao paulo?",
+   "corrected": "How many customers are in Sao Paulo?"
+  },
+  {
+   "gold": "taboao da serra",
+   "said": "give me the top products for taboao da serra",
+   "whisper": "Give me the top products for Tabo Dusseira.",
+   "whisper_biased": "Give me the top products for tabo de sara.",
+   "corrected": "Give me the top products for tabuao Dusseira."
+  },
+  {
+   "gold": "uberaba",
+   "said": "what is the average review score for uberaba",
+   "whisper": "What is the average review score for UBEROB?",
+   "whisper_biased": "What is the average review score for you, baraba?",
+   "corrected": "What is the average review score for uberaba?"
+  },
+  {
+   "gold": "feira de santana",
+   "said": "which month had the most sales in feira de santana",
+   "whisper": "which month had the most sales in fair dissentana.",
+   "whisper_biased": "Which month had the most sales in fair dissentana?",
+   "corrected": "which month had the most sales in feira de santana."
+  },
+  {
+   "gold": "natal",
+   "said": "show me the average price in natal",
+   "whisper": "Show me the average price in Natal.",
+   "whisper_biased": "Show me the average price in Natal.",
+   "corrected": "Show me the average price in Natal."
+  },
+  {
+   "gold": "piracicaba",
+   "said": "give me the top products for piracicaba",
+   "whisper": "Give me the top products for Pyrosacaba.",
+   "whisper_biased": "Give me the top products for pyrosicaba.",
+   "corrected": "Give me the top products for piracicaba."
+  },
+  {
+   "gold": "pelotas",
+   "said": "which month had the most sales in pelotas",
+   "whisper": "which month had the most sales and polluters.",
+   "whisper_biased": "Which month had the most sales and pollores?",
+   "corrected": "which month had the most sales and polluters."
+  },
+  {
+   "gold": "approved",
+   "said": "what share of orders are approved",
+   "whisper": "which air of orders are approved.",
+   "whisper_biased": "Which air of orders are approved.",
+   "corrected": "which air of orders are approved."
+  },
+  {
+   "gold": "campos dos goytacazes",
+   "said": "how many orders came from campos dos goytacazes",
+   "whisper": "How many orders came from Campo's Doscoit cases?",
+   "whisper_biased": "How many orders came from campos, dos guetacases?",
+   "corrected": "How many orders came from campos dos goytacazes?"
+  },
+  {
+   "gold": "juiz de fora",
+   "said": "which month had the most sales in juiz de fora",
+   "whisper": "which month had the most sales in Jewish Daphora.",
+   "whisper_biased": "Which month had the most sales in juos de fora?",
+   "corrected": "which month had the most sales in Jewish Daphora."
+  },
+  {
+   "gold": "carapicuiba",
+   "said": "show me the average price in carapicuiba",
+   "whisper": "Show me the average price in Carapikuba.",
+   "whisper_biased": "Show me the average price in kirapicuba.",
+   "corrected": "Show me the average price in Carapikuba."
+  },
+  {
+   "gold": "campo grande",
+   "said": "what is the total revenue for campo grande",
+   "whisper": "What is the total revenue for Campo Grant?",
+   "whisper_biased": "What is the total revenue for campo grand?",
+   "corrected": "What is the total revenue for campo grande?"
+  },
+  {
+   "gold": "rio de janeiro",
+   "said": "how many customers are in rio de janeiro",
+   "whisper": "How many customers are in Rio de Janeiro?",
+   "whisper_biased": "How many customers are in rio de janeiro?",
+   "corrected": "How many customers are in Rio de Janeiro?"
+  },
+  {
+   "gold": "cascavel",
+   "said": "how many orders came from cascavel",
+   "whisper": "How many orders came from Cascaval?",
+   "whisper_biased": "How many orders came from cascaval?",
+   "corrected": "How many orders came from cascavael?"
+  },
+  {
+   "gold": "maceio",
+   "said": "which month had the most sales in maceio",
+   "whisper": "which month had the most sales in Massio.",
+   "whisper_biased": "Which month had the most sales in massio?",
+   "corrected": "which month had the most sales in Massio."
+  },
+  {
+   "gold": "macae",
+   "said": "how many orders came from macae",
+   "whisper": "How many orders came from Mackie?",
+   "whisper_biased": "How many orders came from Mackie?",
+   "corrected": "How many orders came from macae?"
+  },
+  {
+   "gold": "osasco",
+   "said": "what is the total revenue for osasco",
+   "whisper": "What is the total revenue for us, Asco?",
+   "whisper_biased": "What is the total revenue for us, asko?",
+   "corrected": "What is the total revenue for us, Asco?"
+  },
+  {
+   "gold": "automotivo",
+   "said": "what is the average review score for automotivo",
+   "whisper": "What is the average review score for Auto-Motiveo?",
+   "whisper_biased": "What is the average review score for auto-motivo?",
+   "corrected": "What is the average review score for Auto-Motiveo?"
+  },
+  {
+   "gold": "blumenau",
+   "said": "show me the average price in blumenau",
+   "whisper": "Show me the average price in Bluemanow.",
+   "whisper_biased": "Show me the average price in bloomin'ow.",
+   "corrected": "Show me the average price in Bluemanow."
+  },
+  {
+   "gold": "sorocaba",
+   "said": "what is the total revenue for sorocaba",
+   "whisper": "What is the total revenue for SOR-COPPA?",
+   "whisper_biased": "What is the total revenue for sao paulo?",
+   "corrected": "What is the total revenue for SOR-COPPA?"
+  },
+  {
+   "gold": "caxias do sul",
+   "said": "give me the top products for caxias do sul",
+   "whisper": "Give me the top products for Caxias Do-Sell.",
+   "whisper_biased": "Give me the top products for Caxias do sell.",
+   "corrected": "Give me the top products for Caxias Do-Sell."
+  },
+  {
+   "gold": "belo horizonte",
+   "said": "what is the total revenue for belo horizonte",
+   "whisper": "What is the total revenue for below horizontal?",
+   "whisper_biased": "What is the total revenue for belo horizonte?",
+   "corrected": "What is the total revenue for belo horizonta?"
+  },
+  {
+   "gold": "debit card",
+   "said": "which month had the most sales in debit card",
+   "whisper": "which month had the most sales and debit card.",
+   "whisper_biased": "Which month had the most sales and debit card?",
+   "corrected": "which month had the most sales and debit card."
+  },
+  {
+   "gold": "unavailable",
+   "said": "what share of orders are unavailable",
+   "whisper": "which share of orders are unavailable.",
+   "whisper_biased": "Which share of orders are unavailable.",
+   "corrected": "which share of orders are unavailable."
+  },
+  {
+   "gold": "recife",
+   "said": "what is the average review score for recife",
+   "whisper": "What is the average review score for reci?",
+   "whisper_biased": "What is the average review score for recife?",
+   "corrected": "What is the average review score for reci?"
+  },
+  {
+   "gold": "suzano",
+   "said": "which month had the most sales in suzano",
+   "whisper": "which month had the most sales in Susano.",
+   "whisper_biased": "Which month had the most sales in suzano?",
+   "corrected": "which month had the most sales in suzano."
+  },
+  {
+   "gold": "sao jose dos campos",
+   "said": "how many orders came from sao jose dos campos",
+   "whisper": "How many orders came from S\u00e3o Jose-Das Campos?",
+   "whisper_biased": "How many orders came from sao hosse dos campos?",
+   "corrected": "How many orders came from S\u00e3o Jose-Das Campos?"
+  },
+  {
+   "gold": "cuiaba",
+   "said": "what is the total revenue for cuiaba",
+   "whisper": "What is the total revenue for QIABA?",
+   "whisper_biased": "What is the total revenue for qiaba?",
+   "corrected": "What is the total revenue for QIABA?"
+  },
+  {
+   "gold": "duque de caxias",
+   "said": "which month had the most sales in duque de caxias",
+   "whisper": "which month had the most sales in Duke de Caxias.",
+   "whisper_biased": "Which month had the most sales in Duke de caxias?",
+   "corrected": "which month had the most sales in Duke de Caxias."
+  },
+  {
+   "gold": "marilia",
+   "said": "which month had the most sales in marilia",
+   "whisper": "which month had the most sales in marillia.",
+   "whisper_biased": "Which month had the most sales in marilia?",
+   "corrected": "which month had the most sales in marillia."
+  },
+  {
+   "gold": "sao jose",
+   "said": "how many customers are in sao jose",
+   "whisper": "How many customers are in S\u00e3o Jose?",
+   "whisper_biased": "How many customers are in sao, hosie?",
+   "corrected": "How many customers are in S\u00e3o Jose?"
+  },
+  {
+   "gold": "sao caetano do sul",
+   "said": "show me the average price in sao caetano do sul",
+   "whisper": "Show me the average price in South Ketono Dussel.",
+   "whisper_biased": "Show me the average price in south ketano do so.",
+   "corrected": "Show me the average price in South Ketono Dussel."
+  },
+  {
+   "gold": "processing",
+   "said": "how many orders are processing",
+   "whisper": "How many orders are processing?",
+   "whisper_biased": "How many orders are processing?",
+   "corrected": "How many orders are processing?"
+  },
+  {
+   "gold": "betim",
+   "said": "what is the average review score for betim",
+   "whisper": "What is the average review score for Batim?",
+   "whisper_biased": "What is the average review score for bittim?",
+   "corrected": "What is the average review score for betim?"
+  },
+  {
+   "gold": "not defined",
+   "said": "which month had the most sales in not defined",
+   "whisper": "which month had the most sales and not defined.",
+   "whisper_biased": "Which month had the most sales and not defined?",
+   "corrected": "which month had the most sales and not defined."
+  },
+  {
+   "gold": "volta redonda",
+   "said": "what is the average review score for volta redonda",
+   "whisper": "What is the average review score for Volta Redanda?",
+   "whisper_biased": "What is the average review score for Volta Redanda?",
+   "corrected": "What is the average review score for volta redonda?"
+  },
+  {
+   "gold": "guaruja",
+   "said": "how many customers are in guaruja",
+   "whisper": "How many customers are in garage?",
+   "whisper_biased": "How many customers are in garroja?",
+   "corrected": "How many customers are in garage?"
+  },
+  {
+   "gold": "montes claros",
+   "said": "show me the average price in montes claros",
+   "whisper": "Show me the average price in Monte's Cleros.",
+   "whisper_biased": "Show me the average price in Montes Cleros.",
+   "corrected": "Show me the average price in montes claros."
+  },
+  {
+   "gold": "vitoria",
+   "said": "give me the top products for vitoria",
+   "whisper": "Give me the top products for Victoria.",
+   "whisper_biased": "Give me the top products for vittoria.",
+   "corrected": "Give me the top products for vitoria."
+  },
+  {
+   "gold": "barueri",
+   "said": "which month had the most sales in barueri",
+   "whisper": "which month had the most sales and barry.",
+   "whisper_biased": "Which month had the most sales and barre?",
+   "corrected": "which month had the most sales and barra."
+  },
+  {
+   "gold": "delivered",
+   "said": "what share of orders are delivered",
+   "whisper": "which share of orders are delivered.",
+   "whisper_biased": "Which share of orders are delivered.",
+   "corrected": "which share of orders are delivered."
+  },
+  {
+   "gold": "bauru",
+   "said": "give me the top products for bauru",
+   "whisper": "Give me the top products for Bory.",
+   "whisper_biased": "Give me the top products for boryu.",
+   "corrected": "Give me the top products for Bory."
+  },
+  {
+   "gold": "jundiai",
+   "said": "which month had the most sales in jundiai",
+   "whisper": "which month had the most sales in Jundiye.",
+   "whisper_biased": "Which month had the most sales in jandhiai?",
+   "corrected": "which month had the most sales in Jundiye."
+  },
+  {
+   "gold": "sao jose do rio preto",
+   "said": "what is the total revenue for sao jose do rio preto",
+   "whisper": "What is the total revenue for S\u00e3o Jose de Rio Prito?",
+   "whisper_biased": "What is the total revenue for sao hos a de rio preto?",
+   "corrected": "What is the total revenue for S\u00e3o Jose de rio preto?"
+  },
+  {
+   "gold": "campinas",
+   "said": "what is the total revenue for campinas",
+   "whisper": "What is the total revenue for Campionis?",
+   "whisper_biased": "What is the total revenue for campinas?",
+   "corrected": "What is the total revenue for Campionis?"
+  },
+  {
+   "gold": "credit card",
+   "said": "how many orders came from credit card",
+   "whisper": "How many orders came from credit card?",
+   "whisper_biased": "How many orders came from credit card?",
+   "corrected": "How many orders came from credit card?"
+  },
+  {
+   "gold": "curitiba",
+   "said": "what is the total revenue for curitiba",
+   "whisper": "What is the total revenue for Curatiba?",
+   "whisper_biased": "What is the total revenue for curitiba?",
+   "corrected": "What is the total revenue for curitiba?"
+  },
+  {
+   "gold": "beleza saude",
+   "said": "what is the total revenue for beleza saude",
+   "whisper": "What is the total revenue for Balesa sod?",
+   "whisper_biased": "What is the total revenue for belesasad?",
+   "corrected": "What is the total revenue for beleza_saude?"
+  },
+  {
+   "gold": "jacarei",
+   "said": "what is the total revenue for jacarei",
+   "whisper": "What is the total revenue for Jackery?",
+   "whisper_biased": "What is the total revenue for jacary?",
+   "corrected": "What is the total revenue for Jackery?"
+  },
+  {
+   "gold": "taubate",
+   "said": "give me the top products for taubate",
+   "whisper": "Give me the top products for Top 8.",
+   "whisper_biased": "Give me the top products for top eight.",
+   "corrected": "Give me the top products for Top 8."
+  },
+  {
+   "gold": "londrina",
+   "said": "what is the total revenue for londrina",
+   "whisper": "What is the total revenue for Lindrina?",
+   "whisper_biased": "What is the total revenue for lyndrina?",
+   "corrected": "What is the total revenue for londrina?"
+  },
+  {
+   "gold": "aracaju",
+   "said": "how many orders came from aracaju",
+   "whisper": "How many orders came from Eric",
+   "whisper_biased": "How many orders came from ericadju?",
+   "corrected": "How many orders came from Eric"
+  },
+  {
+   "gold": "joao pessoa",
+   "said": "which month had the most sales in joao pessoa",
+   "whisper": "which month had the most sales in Joe, O'Pissoa.",
+   "whisper_biased": "Which month had the most sales in joe opusoa?",
+   "corrected": "which month had the most sales in joao pessoa."
+  },
+  {
+   "gold": "shipped",
+   "said": "how many orders are shipped",
+   "whisper": "How many orders are shipped?",
+   "whisper_biased": "How many orders are shipped?",
+   "corrected": "How many orders are shipped?"
+  },
+  {
+   "gold": "joinville",
+   "said": "show me the average price in joinville",
+   "whisper": "Show me the average price and join-ful.",
+   "whisper_biased": "Show me the average price and joinville.",
+   "corrected": "Show me the average price and join-ful."
+  },
+  {
+   "gold": "diadema",
+   "said": "show me the average price in diadema",
+   "whisper": "Show me the average price in Diatima.",
+   "whisper_biased": "Show me the average price in ditima.",
+   "corrected": "Show me the average price in diadema."
+  },
+  {
+   "gold": "canceled",
+   "said": "how many orders are canceled",
+   "whisper": "How many orders are cancelled?",
+   "whisper_biased": "How many orders are canceled?",
+   "corrected": "How many orders are cancelled?"
+  },
+  {
+   "gold": "araraquara",
+   "said": "what is the total revenue for araraquara",
+   "whisper": "What is the total revenue for error aqua?",
+   "whisper_biased": "What is the total revenue for error aqua?",
+   "corrected": "What is the total revenue for error aqua?"
+  },
+  {
+   "gold": "nova iguacu",
+   "said": "which month had the most sales in nova iguacu",
+   "whisper": "which month had the most sales in Nova, Iguac.",
+   "whisper_biased": "Which month had the most sales in Nova, Iguac?",
+   "corrected": "which month had the most sales in nova iguacu."
+  },
+  {
+   "gold": "maringa",
+   "said": "how many customers are in maringa",
+   "whisper": "How many customers are in Maringa?",
+   "whisper_biased": "How many customers are in maringa?",
+   "corrected": "How many customers are in Maringa?"
+  },
+  {
+   "gold": "manaus",
+   "said": "show me the average price in manaus",
+   "whisper": "Show me the average price in manels.",
+   "whisper_biased": "Show me the average price in manos.",
+   "corrected": "Show me the average price in manels."
+  },
+  {
+   "gold": "florianopolis",
+   "said": "how many customers are in florianopolis",
+   "whisper": "How many customers are in Florian-Ophiles?",
+   "whisper_biased": "How many customers are in Florianopolis?",
+   "corrected": "How many customers are in floriano-Ophiles?"
+  },
+  {
+   "gold": "itaquaquecetuba",
+   "said": "how many customers are in itaquaquecetuba",
+   "whisper": "How many customers are in it at Quackwicettube?",
+   "whisper_biased": "How many customers are in it at quack with satuba?",
+   "corrected": "How many customers are in it at Quackwicettube?"
+  },
+  {
+   "gold": "praia grande",
+   "said": "show me the average price in praia grande",
+   "whisper": "Show me the average price and pay a grant.",
+   "whisper_biased": "Show me the average price and pray a grand.",
+   "corrected": "Show me the average price and PA a granito."
+  },
+  {
+   "gold": "santos",
+   "said": "what is the total revenue for santos",
+   "whisper": "What is the total revenue for Santos?",
+   "whisper_biased": "What is the total revenue for Santos?",
+   "corrected": "What is the total revenue for Santos?"
+  },
+  {
+   "gold": "brasilia",
+   "said": "give me the top products for brasilia",
+   "whisper": "Give me the top products for Brasilia.",
+   "whisper_biased": "Give me the top products for bricilia.",
+   "corrected": "Give me the top products for Brasilia."
+  },
+  {
+   "gold": "teresina",
+   "said": "what is the average review score for teresina",
+   "whisper": "What is the average review score for Terrace?",
+   "whisper_biased": "What is the average review score for terrasona?",
+   "corrected": "What is the average review score for Terrace?"
+  },
+  {
+   "gold": "invoiced",
+   "said": "how many orders are invoiced",
+   "whisper": "How many orders are invoiced?",
+   "whisper_biased": "How many orders are invoiced?",
+   "corrected": "How many orders are invoiced?"
+  },
+  {
+   "gold": "created",
+   "said": "what share of orders are created",
+   "whisper": "which share of orders are created.",
+   "whisper_biased": "What share of orders are created?",
+   "corrected": "which share of orders are created."
+  },
+  {
+   "gold": "franca",
+   "said": "what is the average review score for franca",
+   "whisper": "What is the average review score for Franka?",
+   "whisper_biased": "What is the average review score for Franca?",
+   "corrected": "What is the average review score for franca?"
+  },
+  {
+   "gold": "sao vicente",
+   "said": "what is the average review score for sao vicente",
+   "whisper": "What is the average review score for South Viacin?",
+   "whisper_biased": "What is the average review score for salvicent?",
+   "corrected": "What is the average review score for South Viacin?"
+  },
+  {
+   "gold": "voucher",
+   "said": "what is the average review score for voucher",
+   "whisper": "What is the average review score for voucher?",
+   "whisper_biased": "What is the average review score for voucher?",
+   "corrected": "What is the average review score for voucher?"
+  },
+  {
+   "gold": "sao goncalo",
+   "said": "give me the top products for sao goncalo",
+   "whisper": "Give me the top products for Sau Gunkolo.",
+   "whisper_biased": "Give me the top products for sao gankalo.",
+   "corrected": "Give me the top products for sao goncalo."
+  },
+  {
+   "gold": "fortaleza",
+   "said": "what is the average review score for fortaleza",
+   "whisper": "What is the average review score for Fort Alza?",
+   "whisper_biased": "What is the average review score for fortaleza?",
+   "corrected": "What is the average review score for fortaleza?"
+  },
+  {
+   "gold": "santa maria",
+   "said": "how many customers are in santa maria",
+   "whisper": "How many customers are in Santa Maria?",
+   "whisper_biased": "How many customers are in Santa Maria?",
+   "corrected": "How many customers are in Santa Maria?"
+  },
+  {
+   "gold": "boleto",
+   "said": "which month had the most sales in boleto",
+   "whisper": "which month had the most sales in Bali-Dho.",
+   "whisper_biased": "Which month had the most sales in belito?",
+   "corrected": "which month had the most sales in Bali-Dho."
+  },
+  {
+   "gold": "sao carlos",
+   "said": "which month had the most sales in sao carlos",
+   "whisper": "which month had the most sales in South Carlos.",
+   "whisper_biased": "Which month had the most sales in sao carlos?",
+   "corrected": "which month had the most sales in sao carlos."
+  },
+  {
+   "gold": "indaiatuba",
+   "said": "which month had the most sales in indaiatuba",
+   "whisper": "which month had the most sales in a day atuba.",
+   "whisper_biased": "Which month had the most sales in a daytuba?",
+   "corrected": "which month had the most sales in a day atuba."
+  },
+  {
+   "gold": "serra",
+   "said": "which month had the most sales in serra",
+   "whisper": "which month had the most sales in Sarah.",
+   "whisper_biased": "Which month had the most sales in Sarah?",
+   "corrected": "which month had the most sales in seara."
+  },
+  {
+   "gold": "mogi das cruzes",
+   "said": "how many orders came from mogi das cruzes",
+   "whisper": "How many orders came from Moggy Das Cruises?",
+   "whisper_biased": "How many orders came from mogi da s cruises?",
+   "corrected": "How many orders came from mogi das cruses?"
+  },
+  {
+   "gold": "sao bernardo do campo",
+   "said": "which month had the most sales in sao bernardo do campo",
+   "whisper": "which month had the most sales in South Bernardo, Du Campo.",
+   "whisper_biased": "Which month had the most sales in sao bernardo do campo?",
+   "corrected": "which month had the most sales in sao bernardo do campo."
+  },
+  {
+   "gold": "petropolis",
+   "said": "give me the top products for petropolis",
+   "whisper": "Give me the top products for petropolies.",
+   "whisper_biased": "Give me the top products for petropolis.",
+   "corrected": "Give me the top products for petropolis."
+  },
+  {
+   "gold": "cotia",
+   "said": "which month had the most sales in cotia",
+   "whisper": "which month had the most sales in Kocia.",
+   "whisper_biased": "Which month had the most sales in kosha?",
+   "corrected": "which month had the most sales in Kocia."
+  },
+  {
+   "gold": "niteroi",
+   "said": "how many orders came from niteroi",
+   "whisper": "How many orders came from nitri?",
+   "whisper_biased": "How many orders came from nitri?",
+   "corrected": "How many orders came from niteroi?"
+  },
+  {
+   "gold": "porto alegre",
+   "said": "what is the total revenue for porto alegre",
+   "whisper": "What is the total revenue for Porto-O-A-Liger?",
+   "whisper_biased": "What is the total revenue for porto alegre?",
+   "corrected": "What is the total revenue for Porto-O-A-Liger?"
+  },
+  {
+   "gold": "uberlandia",
+   "said": "how many orders came from uberlandia",
+   "whisper": "How many orders came from you, Belandia?",
+   "whisper_biased": "How many orders came from you, bialandia?",
+   "corrected": "How many orders came from you, uberlandia?"
+  },
+  {
+   "gold": "vila velha",
+   "said": "what is the total revenue for vila velha",
+   "whisper": "What is the total revenue for Vila Vela?",
+   "whisper_biased": "What is the total revenue for Vilavella?",
+   "corrected": "What is the total revenue for vila velha?"
+  },
+  {
+   "gold": "guarulhos",
+   "said": "which month had the most sales in guarulhos",
+   "whisper": "which month had the most sales in Garralhose.",
+   "whisper_biased": "Which month had the most sales in guarulhos?",
+   "corrected": "which month had the most sales in garulhos."
+  },
+  {
+   "gold": "canoas",
+   "said": "what is the total revenue for canoas",
+   "whisper": "What is the total revenue for Kenoa's?",
+   "whisper_biased": "What is the total revenue for canoes?",
+   "corrected": "What is the total revenue for Kenoa's?"
+  },
+  {
+   "gold": "esporte lazer",
+   "said": "how many orders came from esporte lazer",
+   "whisper": "How many orders came from a sport laser?",
+   "whisper_biased": "How many orders came from a sport laser?",
+   "corrected": "How many orders came from a esporte_lazer?"
+  },
+  {
+   "gold": "goiania",
+   "said": "show me the average price in goiania",
+   "whisper": "Show me the average price in Goinia.",
+   "whisper_biased": "Show me the average price in guiania.",
+   "corrected": "Show me the average price in goiania."
+  },
+  {
+   "gold": "utilidades domesticas",
+   "said": "how many customers are in utilidades domesticas",
+   "whisper": "How many customers are in Utilidade's domesticas?",
+   "whisper_biased": "How many customers are in utilidades domesticas?",
+   "corrected": "How many customers are in Utilidade's domesticas?"
+  },
+  {
+   "gold": "santo andre",
+   "said": "how many orders came from santo andre",
+   "whisper": "How many orders came from Santo Andre?",
+   "whisper_biased": "How many orders came from santo andre?",
+   "corrected": "How many orders came from Santo Andre?"
+  },
+  {
+   "gold": "salvador",
+   "said": "how many orders came from salvador",
+   "whisper": "How many orders came from Salvador?",
+   "whisper_biased": "How many orders came from salvador?",
+   "corrected": "How many orders came from Salvador?"
+  },
+  {
+   "gold": "governador valadares",
+   "said": "how many orders came from governador valadares",
+   "whisper": "How many orders came from Governor Adder Valadars?",
+   "whisper_biased": "How many orders came from Governor Ador Valadares?",
+   "corrected": "How many orders came from governador valadares?"
+  },
+  {
+   "gold": "moveis decoracao",
+   "said": "how many customers are in moveis decoracao",
+   "whisper": "How many customers are in movies Deccoracco?",
+   "whisper_biased": "How many customers are in movies de coracco?",
+   "corrected": "How many customers are in moveis_decoracao?"
+  },
+  {
+   "gold": "ribeirao preto",
+   "said": "what is the total revenue for ribeirao preto",
+   "whisper": "What is the total revenue for Ribo-El Prito?",
+   "whisper_biased": "What is the total revenue for ribo alprito?",
+   "corrected": "What is the total revenue for Ribo-El porto?"
+  },
+  {
+   "gold": "sao luis",
+   "said": "how many customers are in sao luis",
+   "whisper": "How many customers are in Sow Lewis?",
+   "whisper_biased": "How many customers are in sao luis?",
+   "corrected": "How many customers are in Sow Lewis?"
+  },
+  {
+   "gold": "presidente prudente",
+   "said": "how many orders came from presidente prudente",
+   "whisper": "How many orders came from President Prudent?",
+   "whisper_biased": "How many orders came from President Prudent?",
+   "corrected": "How many orders came from presidente prudente?"
+  },
+  {
+   "gold": "santana de parnaiba",
+   "said": "show me the average price in santana de parnaiba",
+   "whisper": "Show me the average price in Santana de Parneva.",
+   "whisper_biased": "Show me the average price in centana de perneba.",
+   "corrected": "Show me the average price in Santana de paranavai."
+  },
+  {
+   "gold": "cama mesa banho",
+   "said": "how many customers are in cama mesa banho",
+   "whisper": "How many customers are in common Mesa Banjo?",
+   "whisper_biased": "How many customers are in common, macebano?",
+   "corrected": "How many customers are in common Mesa Banjo?"
+  },
+  {
+   "gold": "belem",
+   "said": "how many orders came from belem",
+   "whisper": "How many orders came from below?",
+   "whisper_biased": "How many orders came from belam?",
+   "corrected": "How many orders came from below?"
+  },
+  {
+   "gold": "contagem",
+   "said": "how many orders came from contagem",
+   "whisper": "How many orders came from contagion?",
+   "whisper_biased": "How many orders came from contagion?",
+   "corrected": "How many orders came from contagion?"
+  },
+  {
+   "gold": "sao paulo",
+   "said": "what is the average review score for sao paulo",
+   "whisper": "What is the average review score for Sao Paulo?",
+   "whisper_biased": "What is the average review score for sao paulo?",
+   "corrected": "What is the average review score for Sao Paulo?"
+  },
+  {
+   "gold": "taboao da serra",
+   "said": "what is the total revenue for taboao da serra",
+   "whisper": "What is the total revenue for Tabo Doss era?",
+   "whisper_biased": "What is the total revenue for tabo dos era?",
+   "corrected": "What is the total revenue for tabuao Doss era?"
+  },
+  {
+   "gold": "uberaba",
+   "said": "how many customers are in uberaba",
+   "whisper": "How many customers are in Ubaraba?",
+   "whisper_biased": "How many customers are in you baraba?",
+   "corrected": "How many customers are in uberaba?"
+  },
+  {
+   "gold": "feira de santana",
+   "said": "which month had the most sales in feira de santana",
+   "whisper": "which month had the most sales in fair dissentana.",
+   "whisper_biased": "Which month had the most sales in fair dissentana?",
+   "corrected": "which month had the most sales in feira de santana."
+  },
+  {
+   "gold": "natal",
+   "said": "what is the total revenue for natal",
+   "whisper": "What is the total revenue for Natal?",
+   "whisper_biased": "What is the total revenue for Natal?",
+   "corrected": "What is the total revenue for Natal?"
+  },
+  {
+   "gold": "piracicaba",
+   "said": "give me the top products for piracicaba",
+   "whisper": "Give me the top products for Pyrosacaba.",
+   "whisper_biased": "Give me the top products for pyrosicaba.",
+   "corrected": "Give me the top products for piracicaba."
+  },
+  {
+   "gold": "pelotas",
+   "said": "show me the average price in pelotas",
+   "whisper": "Show me the average price in Palotas.",
+   "whisper_biased": "Show me the average price in polo daas.",
+   "corrected": "Show me the average price in pelotas."
+  },
+  {
+   "gold": "approved",
+   "said": "what share of orders are approved",
+   "whisper": "which air of orders are approved.",
+   "whisper_biased": "Which air of orders are approved.",
+   "corrected": "which air of orders are approved."
+  },
+  {
+   "gold": "campos dos goytacazes",
+   "said": "how many customers are in campos dos goytacazes",
+   "whisper": "How many customers are in campus DASG Oitakases?",
+   "whisper_biased": "How many customers are in campos, dos guetacases?",
+   "corrected": "How many customers are in campos dos goytacazes?"
+  },
+  {
+   "gold": "juiz de fora",
+   "said": "show me the average price in juiz de fora",
+   "whisper": "Show me the average price in June as to Fora.",
+   "whisper_biased": "Show me the average price in jose de fora.",
+   "corrected": "Show me the average price in June as to Fora."
+  },
+  {
+   "gold": "carapicuiba",
+   "said": "which month had the most sales in carapicuiba",
+   "whisper": "which month had the most sales in Cara Piqueba.",
+   "whisper_biased": "Which month had the most sales in carpequiba?",
+   "corrected": "which month had the most sales in carai Piqueba."
+  },
+  {
+   "gold": "campo grande",
+   "said": "how many orders came from campo grande",
+   "whisper": "How many orders came from Campo Grant?",
+   "whisper_biased": "How many orders came from campo grand?",
+   "corrected": "How many orders came from campo grande?"
+  }
+ ],
+ "false_corrections": {
+  "changed": 0,
+  "total": 68,
+  "items": []
+ }
+}
