@@ -39,6 +39,11 @@ def chunk_for_speech(text: str, max_words: int = 9) -> list:
             final.append(" ".join(words[:cut]))
             words = words[cut:]
         final.append(" ".join(words))
+    if final:                               # the very first piece is kept tiny: on a slow CPU Kokoro needs ~1 s of compute per second of audio
+        w = final[0].split()
+        if len(w) > 6:
+            cut = next((i for i in range(3, 6) if w[i].lower() in ("and", "with", "by", "in", "for", "from", "of", "to", "is", "are")), 5)
+            final[0:1] = [" ".join(w[:cut]), " ".join(w[cut:])]
     return final
 
 
