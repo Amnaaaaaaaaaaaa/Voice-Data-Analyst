@@ -114,7 +114,7 @@ button.btn:hover{border-color:var(--accent)} button.btn:active{transform:transla
 button.btn.primary:hover{filter:brightness(1.08)}
 .src{background:var(--bg)}
 /* talk card: compact + sticky so the microphone stays reachable while results scroll */
-.talk{position:sticky;top:64px;z-index:4;display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-areas:"mic state" "mic meter" "mic typed" "chips chips";
+.talk{position:sticky;top:58px;z-index:4;box-shadow:0 -16px 0 0 var(--bg),var(--shadow);display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-areas:"mic state" "mic meter" "mic typed" "chips chips";
       align-items:center;column-gap:18px;row-gap:6px;padding:14px 18px}
 .talk #mic{grid-area:mic;justify-self:center;width:84px;height:84px;background:linear-gradient(135deg,var(--accent),#14b8a6);box-shadow:0 8px 20px rgba(15,118,110,.35)}
 .talk #mic.listening{background:var(--bad);box-shadow:none}
