@@ -7,7 +7,7 @@ Ask your data a question **out loud**. The app transcribes it locally, writes an
 | Member | Registration no. |
 |---|---|
 | Amna Malik | 22i-2715 |
-| Fizza Ali | 22i-8787|
+| Fizza Ali | 22i-8787 |
 
 ## What runs where
 
