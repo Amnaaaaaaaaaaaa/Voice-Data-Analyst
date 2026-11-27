@@ -95,11 +95,67 @@ pre.sql{margin:8px 0 0;padding:12px;background:#0d1b2a;color:#d6e4f0;border-radi
 .empty{color:var(--muted);text-align:center;padding:30px 10px}
 .tw{width:100%;font-size:13px}
 .tw td,.tw th{white-space:normal}
+
+/* ===== visual refresh (layout + look only; no behaviour changes) ===== */
+:root{--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.06);--accent2:#6941c6}
+body{background:radial-gradient(1200px 500px at 10% -10%,var(--accent-soft),transparent 60%),var(--bg);background-attachment:fixed}
+header{backdrop-filter:blur(8px);background:color-mix(in srgb,var(--panel) 88%,transparent);padding:10px 22px}
+header h1{display:flex;align-items:center;gap:10px;font-size:18px}
+header h1 .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+header h1 small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);letter-spacing:.2px;margin-top:1px}
+.pill{border:1px solid transparent;font-weight:500}
+.layout{grid-template-columns:310px minmax(0,1fr);max-width:1400px;gap:22px}
+.card{box-shadow:var(--shadow);border-radius:16px}
+aside{position:sticky;top:74px;align-self:start;max-height:calc(100vh - 90px);overflow:auto}
+.card h2{display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+button.btn{transition:background .15s,border-color .15s,transform .05s}
+button.btn:hover{border-color:var(--accent)} button.btn:active{transform:translateY(1px)}
+button.btn.primary:hover{filter:brightness(1.08)}
+.src{background:var(--bg)}
+/* talk card: compact + sticky so the microphone stays reachable while results scroll */
+.talk{position:sticky;top:64px;z-index:4;display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-areas:"mic state" "mic meter" "mic typed" "chips chips";
+      align-items:center;column-gap:18px;row-gap:6px;padding:14px 18px}
+.talk #mic{grid-area:mic;justify-self:center;width:84px;height:84px;background:linear-gradient(135deg,var(--accent),#14b8a6);box-shadow:0 8px 20px rgba(15,118,110,.35)}
+.talk #mic.listening{background:var(--bad);box-shadow:none}
+.talk #mic.busy{background:var(--muted);box-shadow:none}
+.talk #mic.speaking{background:linear-gradient(135deg,#6941c6,#9b6dff);box-shadow:0 8px 20px rgba(105,65,198,.35)}
+.talk #stateText{grid-area:state;font-size:15px;font-weight:600;color:var(--ink)}
+.talk .meter{grid-area:meter;width:100%;max-width:none}
+.talk .typed{grid-area:typed;max-width:none}
+.talk .chips{grid-area:chips;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:4px 0 2px;scrollbar-width:thin}
+.chip{white-space:nowrap;transition:all .15s}
+.chip:hover{transform:translateY(-1px)}
+.meter{height:5px}
+.meter div{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+@media (max-width:900px){aside{position:static;max-height:none}.talk{position:static}}
+/* conversation */
+.tabs{background:var(--panel);display:inline-flex;padding:4px;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.tab{border-radius:9px}.tab.on{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.turn{animation:rise .28s ease both;padding:18px 20px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.turn .q{padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.turn .q .you{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 9px;font-size:11px;letter-spacing:.06em}
+.turn .q .said{font-size:18px}
+.answer{font-size:17px;line-height:1.55;border-left:4px solid var(--accent);border-radius:4px 12px 12px 4px;padding:14px 16px}
+.answer.refused{border-left-color:var(--bad)} .answer.clar{border-left-color:var(--warn)}
+.answer p:first-child{font-weight:600}
+.answer p:not(:first-child){font-size:13.5px;color:var(--muted);font-weight:400}
+.meta span{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.chartbox,.tablebox{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);border:none;border-radius:12px}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg) 60%,transparent)}
+tbody tr:hover{background:var(--accent-soft)}
+th{text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+pre.sql{background:#0b1220;border:1px solid #1d2a3f}
+.timing span{border-radius:999px}
+.timing span.hi{background:var(--accent);color:var(--accent-ink)}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:46px 20px;font-size:16px;background:color-mix(in srgb,var(--panel) 60%,transparent)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
 </style>
 </head>
 <body>
 <header>
-  <h1>🎙️ Voice Data Analyst</h1>
+  <h1><span class="logo">🎙</span><span>Voice Data Analyst<small>Ask your data out loud — local speech recognition &amp; voice</small></span></h1>
   <span class="sp"></span>
   <span class="pill" id="pLLM"><i></i><span>LLM</span></span>
   <span class="pill" id="pASR"><i></i><span>Speech recognition</span></span>
@@ -144,6 +200,7 @@ pre.sql{margin:8px 0 0;padding:12px;background:#0d1b2a;color:#d6e4f0;border-radi
 <script src="/vendor/chart.umd.js"></script>
 <script>
 const $ = s => document.querySelector(s);
+if (window.Chart) { Chart.defaults.font.family = 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif'; Chart.defaults.color = getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() || '#667085'; }
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let ws, status = {}, mode = 'idle'; // idle | listening | busy | speaking
