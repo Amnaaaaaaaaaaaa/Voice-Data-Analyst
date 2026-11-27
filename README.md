@@ -6,8 +6,8 @@ Ask your data a question **out loud**. The app transcribes it locally, writes an
 
 | Member | Registration no. |
 |---|---|
-| _Your name_ | _i222715 / your reg. no._ |
-| _Partner name (if any)_ | _reg. no._ |
+| Amna Malik | 22i-2715 |
+| Fizza Ali | 22i-8787|
 
 ## What runs where
 
