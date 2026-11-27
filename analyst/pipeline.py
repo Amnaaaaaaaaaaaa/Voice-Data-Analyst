@@ -221,6 +221,14 @@ class Analyst:
         previous = {"question": prev["question"], "sql": prev["sql"]} if follow else None
         with Stage(tm, "llm_sql_ms"):
             nl = nl2sql.generate(self.llm, effective, selection, profile, source.dialect, corr.hits, previous)
+        if nl.action == "refuse" and len(selection.tables) < len(profile.tables):
+            # 'the data is not available' is often only because schema selection left out a table (e.g. order_items, customers):
+            # give the model the whole schema once before accepting the refusal
+            wide = schema_select.select(profile, effective, corr.hits, max_tables=12, force_tables=list(profile.tables))
+            with Stage(tm, "llm_sql_ms"):
+                nl2 = nl2sql.generate(self.llm, effective, wide, profile, source.dialect, corr.hits, previous)
+            if nl2.action != "refuse":
+                nl, selection = nl2, wide
         if nl.action == "refuse":
             return self._refuse(session, out, emit, tm, speak, nl.reason, "unanswerable", text)
         if nl.action == "clarify":
