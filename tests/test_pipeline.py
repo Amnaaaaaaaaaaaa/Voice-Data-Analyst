@@ -195,3 +195,19 @@ def test_multi_engine_sqlite_postgres_csv_together(make_analyst, registry, setti
     assert r["source"]["dialect"] == "duckdb" and r["status"] == "ok" and r["rows"][0][0] == "SP"
     for x in (pg, up):
         registry.remove(x.id)
+
+
+def test_refusal_retried_once_with_full_schema(make_analyst):
+    """A 'data not available' refusal caused by schema selection leaving a table out is retried with the whole schema."""
+    seen = []
+
+    def reply(user, fail):
+        seen.append("order_items" in user)
+        return sql_reply("SELECT COUNT(*) AS items FROM order_items") if "order_items" in user else json.dumps(
+            {"action": "refuse", "reason": "Order items are not available in the schema."})
+
+    a, llm, s = make_analyst([("lowest average review score by state", reply)], both=False)
+    r, _ = ask(a, s, "lowest average review score by state")
+    assert r["status"] == "ok" and len(seen) >= 1
+    if not seen[0]:                                           # first call lacked the table -> second call had it
+        assert seen[-1] is True
