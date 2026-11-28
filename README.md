@@ -13,11 +13,11 @@ Ask your data a question **out loud**. The app transcribes it locally, writes an
 
 | Part | Where it runs | Technology |
 |---|---|---|
-| Speech recognition (ASR) | **Local** (CPU) | faster-whisper `base.en`, int8, biased with words from your database |
+| Speech recognition (ASR) | **Local** (CPU) | faster-whisper `base.en` (`tiny.en` on slow CPUs via `ASR_MODEL`), int8, biased with words from your database |
 | Speech synthesis (TTS) | **Local** (CPU) | Kokoro-82M int8 (ONNX) |
 | Voice activity detection, mic capture | Local (browser) | AudioWorklet + energy VAD |
 | Domain-word correction, schema profiling, routing, SQL safety, self-repair, charts | **Local** | Python: rapidfuzz, jellyfish (Metaphone), sqlglot, SQLAlchemy, DuckDB |
-| Question → SQL, insight sentence | **LLM API** (your key) | default `claude-haiku-4-5`; any OpenAI-compatible API (OpenAI, Groq, Gemini) or local Ollama |
+| Question → SQL, insight sentence | **LLM API** (your key) | default `claude-haiku-4-5`; **used for the reported evaluation: Groq `openai/gpt-oss-120b`** (OpenAI-compatible); also OpenAI, Gemini or local Ollama |
 | Databases | Local files or your own servers | SQLite, PostgreSQL, MySQL, CSV/Parquet/JSON (via DuckDB) |
 
 Only the *text* of the question, a compact slice of the schema and (for the optional insight sentence) at most 15 result rows are sent to the LLM. Audio never leaves your laptop. Set `EXPLAIN_WITH_LLM=0` to stop result rows from being sent.
@@ -25,6 +25,10 @@ Only the *text* of the question, a compact slice of the schema and (for the opti
 ## Architecture
 
 ![architecture](docs/architecture.png)
+
+One spoken question, step by step:
+
+![sequence](docs/sequence.png)
 
 One spoken turn: **mic → local Whisper → question guard → domain-word correction (against real DB values) → follow-up / clarification state → source routing + schema selection → LLM writes SQL → SQL guard (AST) → read-only execution → self-repair on error → chart + table + SQL → headline spoken first, insight sentence second (local Kokoro)**. Every stage is timed. Full description: [docs/REPORT.md](docs/REPORT.md).
 
@@ -86,7 +90,7 @@ analyst/   config, llm, sources (connect/read-only/timeouts), profiler, correcti
 frontend/  index.html (UI, mic + VAD, charts), vendor/chart.umd.js (bundled, works offline)
 scripts/   download_models.py, make_demo_data.py, load_olist.py, copy_to_db.py
 tests/     pytest suite + fakes      eval/   evaluation harness, gold questions, attack sets
-docs/      REPORT.md/.docx, architecture.png/.dot, DEMO_SCRIPT.md, VIVA_GUIDE.md
+docs/      REPORT.md/.docx, architecture.png, sequence.png, architecture.dot, DEMO_SCRIPT.md, VIVA_GUIDE.md
 ```
 
 ## Troubleshooting
